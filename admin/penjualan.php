@@ -90,6 +90,7 @@ if(!isset($_SESSION['status']) || $_SESSION['status'] != "login"){
             <table class="table table-bordered table-striped">
                 <tr>
                     <th width="5%">NO</th>
+                    <th>No Invoice</th>
                     <th>ID Jual</th>
                     <th>Tanggal</th>
                     <th>Nama Barang</th>
@@ -109,6 +110,7 @@ if(!isset($_SESSION['status']) || $_SESSION['status'] != "login"){
                 <tr>
                     <td align="center"><?= $no++; ?></td>
                     <td>JUAL-<?= $d['id_jual']; ?></td>
+                    <td><?= $d['id_jual']; ?></td>
                     <td><?= $d['tgl_jual']; ?></td>
                     <td><?= $d['nama_barang']; ?></td>
                     <td align="center"><?= $d['jumlah_jual']; ?></td>
@@ -116,16 +118,12 @@ if(!isset($_SESSION['status']) || $_SESSION['status'] != "login"){
                     <td>Rp <?= number_format($d['total_harga']); ?></td>
                     <td><?= $d['user_nama']; ?></td>
                     <td align="center">
-                        <a href="penjualan_edit.php?id=<?= $d['id_jual']; ?>" 
-                           class="btn btn-info btn-xs btn-icon">
-                           <i class="glyphicon glyphicon-pencil"></i>
-                        </a>
-
-                        <a href="penjualan_proses.php?aksi=hapus&id=<?= $d['id_jual']; ?>" 
-                           class="btn btn-danger btn-xs btn-icon"
-                           onclick="return confirm('Hapus transaksi ini?')">
-                           <i class="glyphicon glyphicon-trash"></i>
-                        </a>
+                        <a href="penjualan_invoice.php?id=<?= $d['id_jual']; ?>" class="btn btn-success btn-xs btn-icon" title="Invoice">
+                           <i class="glyphicon glyphicon-print"></i></a>
+                        <a href="penjualan_edit.php?id=<?= $d['id_jual']; ?>" class="btn btn-info btn-xs btn-icon" title="Edit">
+                           <i class="glyphicon glyphicon-pencil"></i></a>
+                        <a href="penjualan_hapus.php?aksi=hapus&id=<?= $d['id_jual']; ?>"  class="btn btn-danger btn-xs btn-icon" onclick="return confirm('Hapus transaksi ini?')" title="Hapus">
+                           <i class="glyphicon glyphicon-trash"></i></a>
                     </td>
                 </tr>
                 <?php } ?>

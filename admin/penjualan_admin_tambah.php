@@ -29,7 +29,7 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
                            values ('$id_barang','$user_id','$jumlah_jual','$harga_barang','$total_harga','$tgl_jual')");
 
     mysqli_query($koneksi,"update barang set stok=stok-$jumlah_jual where id_barang='$id_barang'");
-    header("location:penjualan_admin.php");
+    header("location:penjualan.php");
 }
 ?>
 
@@ -106,7 +106,7 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
                     <i class="glyphicon glyphicon-save"></i> Simpan
                 </button>
 
-                <a href="penjualan_admin.php" class="btn btn-default">
+                <a href="penjualan.php" class="btn btn-default">
                     <i class="glyphicon glyphicon-arrow-left"></i> Batal
                 </a>
             </form>

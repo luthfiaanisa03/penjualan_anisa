@@ -122,6 +122,8 @@ if(!isset($_SESSION['status']) || $_SESSION['status'] != "login"){
                     <td><?php echo "Rp ".number_format($d['harga_jual']); ?></td>
                     <td><?php echo "Rp ".number_format($d['total_harga']); ?></td>
                     <td class="text-center">
+                        <a href="penjualan_invoice.php?id=<?=$d['id_jual']?>" class="btn btn-success btn-xs btn-icon" title="Invoice">
+                           <i class="glyphicon glyphicon-print"></i></a>
                         <a href="penjualan_edit.php?id=<?=$d['id_jual']?>" class="btn btn-info btn-xs" title="Edit">
                             <i class="glyphicon glyphicon-pencil"></i></a>
                         <a href="proses_penjualan.php?aksi=hapus&id=<?=$d['id_jual']?>" class="btn btn-danger btn-xs" title="Hapus" onclick="return confirm('Hapus transaksi ini?')">
